@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-base: #0A0A0B;
+  --color-bg-card: #121214;
+  --color-bg-elevated: #1A1A1E;
+  --color-accent-lime: #C6FF00;
+  --color-accent-orange: #FF5A1F;
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #9A9AA3;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --font-display: "Bebas Neue", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-base: #0A0A0B;
+  --bg-card: #121214;
+  --bg-elevated: #1A1A1E;
+  --accent-lime: #C6FF00;
+  --accent-orange: #FF5A1F;
+  --text-primary: #F5F5F5;
+  --text-secondary: #9A9AA3;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --glow-lime: 0 0 24px rgba(198, 255, 0, 0.35);
+  --glow-orange: 0 0 24px rgba(255, 90, 31, 0.35);
+}
+
+html {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: #27272d;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-lime);
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  color: transparent;
+}
+
+.text-outline-lime {
+  -webkit-text-stroke: 1.5px var(--accent-lime);
+  color: transparent;
+}
+
+/* Subtle noise / grain overlay */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Glassmorphism surface */
+.glass-card {
+  background: rgba(18, 18, 20, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Animated glowing border for Pro tier */
+@keyframes borderPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(198, 255, 0, 0.25), inset 0 0 12px rgba(198, 255, 0, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 38px rgba(198, 255, 0, 0.5), inset 0 0 20px rgba(255, 90, 31, 0.12);
+  }
+}
+
+.glow-border-animated {
+  animation: borderPulse 3s ease-in-out infinite;
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .glow-border-animated {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-lime);
+  outline-offset: 2px;
+}
